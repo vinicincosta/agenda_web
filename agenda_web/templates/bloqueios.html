@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Bloqueios{% endblock %}
+
+{% block main %}
+<div class="page-header">
+    <h2 class="page-title">Bloqueios de agenda</h2>
+    {% if session.get('papel') in ('admin', 'secretaria') %}
+    <a class="btn-acao editar" href="{{ url_for('cadastrar_bloqueio') }}">+ Novo bloqueio</a>
+    {% endif %}
+</div>
+
+<div class="atalhos">
+    <a href="{{ url_for('bloqueios') }}" class="chip {{ '' if mostrar_passados else 'ativo' }}">Atuais e futuros</a>
+    <a href="{{ url_for('bloqueios', passados=1) }}" class="chip {{ 'ativo' if mostrar_passados }}">Incluir passados</a>
+</div>
+
+{% if not bloqueios %}
+<div class="vazio">Nenhum bloqueio cadastrado.</div>
+{% endif %}
+
+<div class="grade-consultas">
+    {% for b in bloqueios %}
+    <article class="card-consulta {{ 'status-cancelada' if b.ja_passou else 'status-faltou' }}">
+        <div class="card-topo">
+            <span class="hora">{{ b.periodo }}</span>
+            {% if b.ja_passou %}<span class="selo-status cancelada">Passado</span>{% endif %}
+        </div>
+        <div class="cliente">{{ b.motivo }}</div>
+        <div class="detalhe">{{ '🏥' if not b.medico_id else '🩺' }} {{ b.quem }}</div>
+        {% if session.get('papel') in ('admin', 'secretaria') %}
+        <div class="acoes-card">
+            <form method="POST" action="{{ url_for('excluir_bloqueio', id_bloqueio=b.id_bloqueio) }}"
+                  data-confirma="Remover o bloqueio “{{ b.motivo }}”? Os horários ficam livres de novo.">
+                <button type="submit" class="btn-mini perigo">Remover</button>
+            </form>
+        </div>
+        {% endif %}
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='consultas.js') }}"></script>
+{% endblock %}

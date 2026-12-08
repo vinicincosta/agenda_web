@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Erro{% endblock %}
+{% block main %}
+<div class="page-header">
+    <h2 class="page-title">Algo deu errado</h2>
+</div>
+<p>{{ mensagem }}</p>
+<div class="acoes-livros" style="margin-top:20px">
+    <a class="btn-acao editar" href="{{ url_for('consultas') }}">Voltar às consultas</a>
+</div>
+{% endblock %}

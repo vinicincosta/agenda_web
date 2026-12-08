@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Nova consulta{% endblock %}
+
+{% block main %}
+<div class="container-form">
+    <form class="card-form" action="{{ url_for('cadastrar_consulta') }}" method="POST" id="form-consulta">
+
+        <h2>Nova consulta</h2>
+
+        {% include '_campos_consulta.html' %}
+
+        <div class="campo">
+            <label for="obs">Observação (opcional)</label>
+            <textarea id="obs" name="observacao" rows="3" maxlength="500">{{ form.get('observacao', '') }}</textarea>
+        </div>
+
+        <div class="acoes">
+            <button type="submit">Agendar</button>
+            <a href="{{ url_for('consultas') }}" class="cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='cliente_picker.js') }}"></script>
+<script src="{{ url_for('static', filename='horarios.js') }}"></script>
+{% endblock %}

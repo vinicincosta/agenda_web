@@ -1,0 +1,569 @@
+/* RESET BÁSICO */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* BASE */
+html, body {
+    height: 100%;
+    background-color: #f4f3ee;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2f2f2f;
+}
+/* HEADER */
+header {
+    background: transparent;
+
+}
+
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #111111, #1c1c1c);
+}
+
+
+
+/* =========================
+   NAV LATERAL
+========================= */
+nav {
+    width: 220px;
+    min-height: 100vh;
+    padding-top: 40px;
+    box-shadow: 4px 0 12px rgba(0,0,0,0.25);
+    flex-shrink: 0;
+}
+
+nav a {
+    display: block;
+    padding: 14px 20px;
+    color: #e5e5e5;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    padding-left: 30px;
+}
+
+/* =========================
+   CONTEÚDO PRINCIPAL
+========================= */
+main {
+    flex: 1;
+    padding: 30px;
+    background: transparent;
+}
+
+
+/* =========================
+   TEXTO
+========================= */
+p {
+    color: #333333;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+
+h1, h2, h3 {
+    color: #1e1e1e;
+}
+
+/* =========================
+   FLASH MESSAGES
+========================= */
+.flashes {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.flashes li {
+    font-size: 0.95em;
+    font-weight: 700;
+    padding: 14px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.flashes .error {
+    color: #7a0b0b;
+    background-color: #ffe3e3;
+    border-left: 6px solid #d80000;
+}
+
+.flashes .success {
+    color: #0f5d0f;
+    background-color: #e4ffe4;
+    border-left: 6px solid #2ecc71;
+}
+
+/* =========================
+   FORMULÁRIOS
+========================= */
+.form {
+    width: 320px;
+    margin: 100px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.form h2 {
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.form p {
+    text-align: center;
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* LABEL */
+label {
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+    color: #444;
+}
+
+/* INPUT */
+.inputt {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inputt:focus {
+    outline: none;
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46,204,113,0.2);
+}
+
+/* =========================
+   BOTÕES
+========================= */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2ecc71;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+button:hover {
+    background-color: #27ae60;
+    transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   LISTAS (ex: usuários, livros)
+========================= */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s ease;
+}
+
+ul li:hover {
+    background-color: #f7f7f7;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    nav {
+        width: 100%;
+        min-height: auto;
+    }
+}
+
+/*  Contenier fazio na main em base.html*/
+.content-box {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    min-height: calc(100vh - 80px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Modelo do botão cadastrar livro em livros.html*/
+.cad-livro {
+    display: flex;
+    justify-content: flex-end; /* joga o botão para a direita */
+    margin-bottom: 20px;
+    gap: 12px; /* espaço entre os botões */
+}
+
+/* Tamanho do botão */
+.cad-livro .submit {
+    width: 180px;              /* tamanho médio */
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+
+/* alinha titulo e botão na mesma linha*/
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.acoes-livros {
+    display: flex;
+    gap: 12px;                 /* espaço entre botões */
+    justify-content: flex-start; /* esquerda */
+    margin-bottom: 20px;
+}
+
+.btn-acao {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+    min-width: 160px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    border-radius: 6px;
+    color: #ffffff;
+    background-color: #2563eb; /* azul padrão */
+
+    transition: background 0.3s ease, transform 0.1s ease;
+}
+
+.btn-acao:hover {
+    background-color: #1e40af;
+    transform: translateY(-1px);
+}
+
+/* Botão principal */
+.btn-acao.editar {
+    background-color: #2563eb;
+}
+
+/* Botões secundários */
+.btn-acao.secundario {
+    background-color: #6b7280;
+}
+
+.btn-acao.secundario:hover {
+    background-color: #4b5563;
+}
+
+/*  DELETE*/
+.btn-acao.secundario_delete {
+    background-color: red;
+
+}
+.btn-acao.secundario_delete:hover {
+    background-color: red;
+}
+
+
+.page-header-logout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.alinha_header header {
+    display: flex;
+    align-items: center;          /* alinha verticalmente */
+    justify-content: space-between; /* h1 à esquerda, botão à direita */
+    padding: 10px 20px;
+}
+
+.icones-header {
+    align-items: center;
+
+
+}
+
+.logout .submit {
+    width: 180px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
+    background: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+
+.container-form {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.container-form {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.card-form {
+    background: #fff;
+    width: 100%;
+    max-width: 800px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card-form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.campo input,
+.campo textarea {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+.campo.leitura textarea {
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Botões */
+.acoes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+.acoes button {
+    background: #4a90e2;
+    color: #fff;
+    padding: 12px 22px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.acoes button:hover {
+    background: #357abd;
+}
+
+.acoes .cancelar {
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    background: transparent;
+    color: #555;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.acoes .cancelar:hover {
+    background: #f5f5f5;
+    border-color: #999;
+}
+
+
+.card-grafico {
+            width: 100%;
+            max-width: 700px;
+            background: #0000000;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgb(218, 165, 32);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+/**/
+@keyframes pulse {
+    from {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+/*--*/
+
+/* =====================================================
+   AGENDA — acréscimos (consultas em cards, filtros...)
+===================================================== */
+.usuario-logado { font-size: 0.9rem; color: #555; margin-right: 12px; }
+.logout { display: flex; align-items: center; }
+.logout .submit { width: auto; padding: 8px 18px; }
+
+.page-title { margin: 0; }
+.flashes .warning { background: #fff7e0; color: #7a5b00; border-left: 4px solid #f59e0b; }
+
+/* Atalhos de período */
+.atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 12px; }
+.chip {
+    padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid #d6d6d6;
+    color: #444; text-decoration: none; font-size: 0.9rem; font-weight: 600;
+}
+.chip:hover { background: #eef3ff; border-color: #2563eb; color: #2563eb; }
+.chip.ativo { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+/* Filtros */
+.filtros {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end;
+    background: #fff; padding: 14px 16px; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 14px;
+}
+.filtro { display: flex; flex-direction: column; min-width: 120px; }
+.filtro label { font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: #555; }
+.filtro input, .filtro select {
+    padding: 8px 10px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; background: #fff;
+}
+.filtro-busca { flex: 1; min-width: 200px; }
+.filtro-botoes { flex-direction: row; align-items: center; gap: 12px; }
+.btn-filtrar { width: auto; padding: 9px 20px; background: #2563eb; }
+.btn-filtrar:hover { background: #1e40af; }
+.limpar { color: #666; font-size: 0.9rem; }
+
+.contagem { color: #666; font-size: 0.9rem; margin: 6px 0 4px; }
+.vazio { background: #fff; border: 2px dashed #d6d6d6; border-radius: 12px; padding: 30px; text-align: center; color: #777; }
+
+/* Dias e cards */
+.dia { margin-top: 22px; }
+.dia-titulo { font-size: 1.05rem; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 2px solid #e5e2d8; }
+.selo-hoje { background: #2563eb; color: #fff; font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px; }
+
+.grade-consultas { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card-consulta {
+    background: #fff; border-radius: 12px; padding: 14px 16px; border-left: 6px solid #2563eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 4px;
+}
+.card-consulta.status-agendada { border-left-color: #2563eb; }
+.card-consulta.status-realizada { border-left-color: #2ecc71; }
+.card-consulta.status-faltou { border-left-color: #f59e0b; }
+.card-consulta.status-cancelada { border-left-color: #9ca3af; opacity: 0.75; }
+.card-consulta.status-cancelada .cliente { text-decoration: line-through; }
+.card-consulta[hidden] { display: none; }
+
+.card-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.hora { font-weight: 700; font-size: 1.1rem; }
+.cliente { font-weight: 600; font-size: 1.05rem; }
+.detalhe { font-size: 0.9rem; color: #555; }
+.obs { font-size: 0.85rem; color: #666; background: #f6f5f0; border-radius: 6px; padding: 6px 8px; margin-top: 4px; word-break: break-word; }
+
+.selo-status { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: #fff; white-space: nowrap; }
+.selo-status.agendada { background: #2563eb; }
+.selo-status.realizada { background: #2ecc71; }
+.selo-status.faltou { background: #f59e0b; }
+.selo-status.cancelada { background: #9ca3af; }
+
+.acoes-card { display: flex; gap: 8px; margin-top: 10px; }
+.acoes-card form { margin: 0; }
+.btn-mini {
+    display: inline-block; width: auto; padding: 6px 14px; font-size: 0.85rem; font-weight: 600;
+    border-radius: 6px; border: 1px solid #2563eb; background: #fff; color: #2563eb; text-decoration: none; cursor: pointer;
+}
+.btn-mini:hover { background: #2563eb; color: #fff; transform: none; }
+.btn-mini.perigo { border-color: #dc2626; color: #dc2626; background: #fff; }
+.btn-mini.perigo:hover { background: #dc2626; color: #fff; }
+
+/* Formulários */
+.card-form select, .card-form textarea { padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; background: #fff; }
+.card-form small { margin-top: 4px; color: #666; }
+.linha-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.aviso-fds { color: #b45309 !important; font-weight: 600; }
+.campo-check label { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.campo-check input { width: auto; }
+.picker-lista { margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; padding: 4px; font-size: 1rem; width: 100%; }
+.picker-lista[hidden] { display: none; }
+.picker-info.ok { color: #15803d !important; font-weight: 600; }
+
+/* Celular: menu lateral vira faixa no topo */
+@media (max-width: 760px) {
+    .layout { flex-direction: column; min-height: 0; }
+    nav { width: 100%; min-height: 0; padding-top: 0; }
+    .content-nav { display: flex; }
+    .content-nav a { flex: 1; text-align: center; padding: 12px 6px; font-size: 0.85rem; }
+    nav a:hover { padding-left: 6px; }
+    main { padding: 14px; }
+    .usuario-logado { display: none; }
+    .page-header { flex-wrap: wrap; gap: 10px; }
+    .filtro { flex: 1 1 140px; }
+    .acoes { gap: 10px; }
+}
+
+/* Grade de horários livres */
+.grade-horarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; margin-top: 6px; }
+.slot { width: auto; padding: 8px 0; font-size: 0.9rem; border-radius: 8px; border: 1px solid #2563eb; background: #fff; color: #2563eb; font-weight: 600; }
+.slot.livre:hover { background: #eef3ff; transform: none; }
+.slot.escolhido, .slot.escolhido:hover { background: #2563eb; color: #fff; }
+.slot.ocupado { background: #f0efe9; border-color: #ddd; color: #aaa; cursor: not-allowed; text-decoration: line-through; }
+.slot.ocupado:hover { background: #f0efe9; transform: none; }
+#grade-info { font-weight: 400; color: #666; margin-left: 6px; }
+.lista-conflitos li { border: none; padding: 4px 0; font-size: 0.9rem; }
+.lista-conflitos li:hover { background: none; }

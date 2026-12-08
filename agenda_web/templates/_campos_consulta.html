@@ -1,0 +1,53 @@
+{# Campos comuns de cadastrar e editar consulta #}
+{% if medico_fixo %}
+<div class="campo">
+    <label>Médico</label>
+    <input type="text" value="{{ medico_fixo.nome }} — {{ medico_fixo.especialidade }}" disabled>
+</div>
+{% else %}
+<div class="campo">
+    <label for="medico">Médico</label>
+    <select id="medico" name="medico_id" required>
+        <option value="">Selecione...</option>
+        {% for m in medicos %}
+        <option value="{{ m.id_medico }}" {{ 'selected' if form.get('medico_id') == m.id_medico|string }}>
+            {{ m.nome }} — {{ m.especialidade }}{{ '' if m.ativo else ' (inativo)' }}
+        </option>
+        {% endfor %}
+    </select>
+</div>
+{% endif %}
+
+{% include '_cliente_picker.html' %}
+
+<div class="linha-campos">
+    <div class="campo">
+        <label for="data">Data</label>
+        <input id="data" type="date" name="data" value="{{ form.get('data', '') }}" {% if hoje %}min="{{ hoje }}"{% endif %} required>
+        <small class="aviso-fds" id="aviso-fds" hidden>⚠ Fim de semana: a clínica não atende.</small>
+    </div>
+    <div class="campo">
+        <label for="hora">Horário</label>
+        <select id="hora" name="hora" required>
+            <option value="">Selecione...</option>
+            {% for h in horarios %}
+            <option value="{{ h }}" {{ 'selected' if form.get('hora') == h }}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="campo">
+        <label for="duracao">Duração</label>
+        <select id="duracao" name="duracao" required>
+            {% for d in duracoes %}
+            <option value="{{ d }}" {{ 'selected' if form.get('duracao') == d|string }}>{{ d|texto_duracao }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div class="campo">
+    <label>Horários do dia <small id="grade-info">Escolha médico e data para ver os horários livres.</small></label>
+    <div class="grade-horarios" id="grade-horarios"
+         data-url="{{ url_for('horarios_livres') }}"
+         data-ignorar="{{ consulta.id_consulta if consulta is defined and consulta else '' }}"></div>
+</div>

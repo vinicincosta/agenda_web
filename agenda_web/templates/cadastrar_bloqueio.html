@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Novo bloqueio{% endblock %}
+
+{% block main %}
+<div class="container-form">
+    <form class="card-form" action="{{ url_for('cadastrar_bloqueio') }}" method="POST">
+
+        <h2>Novo bloqueio</h2>
+
+        <div class="campo">
+            <label for="medico">Vale para</label>
+            <select id="medico" name="medico_id">
+                <option value="">Clínica toda (feriado, recesso)</option>
+                {% for m in medicos %}
+                <option value="{{ m.id_medico }}" {{ 'selected' if form.get('medico_id') == m.id_medico|string }}>{{ m.nome }} — férias/folga</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="linha-campos">
+            <div class="campo">
+                <label for="data_de">Do dia</label>
+                <input id="data_de" type="date" name="data_de" value="{{ form.get('data_de', '') }}" required>
+            </div>
+            <div class="campo">
+                <label for="data_ate">Até o dia (inclusive)</label>
+                <input id="data_ate" type="date" name="data_ate" value="{{ form.get('data_ate', '') }}">
+                <small>Deixe vazio para bloquear só um dia.</small>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label for="motivo">Motivo</label>
+            <input id="motivo" type="text" name="motivo" value="{{ form.get('motivo', '') }}" maxlength="160" placeholder="Ex.: Natal, Férias, Congresso" required>
+        </div>
+
+        {% if conflitos %}
+        <div class="campo">
+            <label>Consultas que impedem o bloqueio (remarque ou cancele antes):</label>
+            <ul class="lista-conflitos">
+                {% for c in conflitos %}
+                <li>
+                    {{ c.dia }} {{ c.hora_inicio }} — {{ c.cliente_nome }} ({{ c.medico_nome }})
+                    <a href="{{ url_for('editar_consulta', id_consulta=c.id_consulta) }}">abrir</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="acoes">
+            <button type="submit">Bloquear</button>
+            <a href="{{ url_for('bloqueios') }}" class="cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

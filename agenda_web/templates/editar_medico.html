@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Editar médico{% endblock %}
+
+{% block main %}
+<div class="container-form">
+    <form class="card-form" action="{{ url_for('editar_medico', id_medico=medico.id_medico) }}" method="POST">
+
+        <h2>Editar médico</h2>
+
+        <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" name="nome" value="{{ form.get('nome', '') }}" maxlength="120" required>
+        </div>
+
+        <div class="campo">
+            <label for="especialidade">Especialidade</label>
+            <input id="especialidade" type="text" name="especialidade" value="{{ form.get('especialidade', '') }}" maxlength="80" required>
+        </div>
+
+        <div class="campo">
+            <label for="crm">CRM (opcional)</label>
+            <input id="crm" type="text" name="crm" value="{{ form.get('crm', '') }}" maxlength="20">
+        </div>
+
+        <div class="campo campo-check">
+            <label><input type="checkbox" name="ativo" {{ "checked" if form.get("ativo") }}> Médico ativo (aceita novas consultas)</label>
+        </div>
+
+        <div class="acoes">
+            <button type="submit">Salvar</button>
+            <a href="{{ url_for('medicos') }}" class="cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

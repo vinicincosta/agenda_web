@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Cadastrar usuário{% endblock %}
+
+{% block main %}
+<div class="container-form">
+    <form class="card-form" action="{{ url_for('cadastrar_usuario') }}" method="POST">
+        <h2>Cadastrar usuário</h2>
+
+        {% include '_campos_usuario.html' %}
+
+        <div class="campo">
+            <label for="senha">Senha (mínimo 8 caracteres)</label>
+            <input id="senha" type="password" name="senha" minlength="8" maxlength="128" autocomplete="new-password" required>
+        </div>
+
+        <div class="acoes">
+            <button type="submit">Cadastrar</button>
+            <a href="{{ url_for('usuarios') }}" class="cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='usuario_form.js') }}"></script>
+{% endblock %}

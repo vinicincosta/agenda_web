@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Editar consulta{% endblock %}
+
+{% block main %}
+<div class="container-form">
+    <form class="card-form" action="{{ url_for('editar_consulta', id_consulta=consulta.id_consulta) }}" method="POST" id="form-consulta">
+
+        <h2>Editar consulta</h2>
+
+        {% include '_campos_consulta.html' %}
+
+        <div class="campo">
+            <label for="status">Status</label>
+            <select id="status" name="status" required>
+                {% for valor, texto in status_opcoes %}
+                <option value="{{ valor }}" {{ 'selected' if form.get('status') == valor }}>{{ texto }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="obs">Observação</label>
+            <textarea id="obs" name="observacao" rows="3" maxlength="500">{{ form.get('observacao', '') }}</textarea>
+        </div>
+
+        <div class="acoes">
+            <button type="submit">Salvar</button>
+            <a href="{{ url_for('consultas') }}" class="cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='cliente_picker.js') }}"></script>
+<script src="{{ url_for('static', filename='horarios.js') }}"></script>
+{% endblock %}

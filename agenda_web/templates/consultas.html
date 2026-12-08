@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% block title %}Consultas{% endblock %}
+
+{% block main %}
+
+<div class="page-header">
+    <h2 class="page-title">Consultas</h2>
+    <a class="btn-acao editar" href="{{ link_nova }}">+ Nova consulta</a>
+</div>
+
+<div class="atalhos">
+    {% for a in atalhos %}
+    <a href="{{ a.link }}" class="chip {{ 'ativo' if a.ativo }}">{{ a.texto }}</a>
+    {% endfor %}
+</div>
+
+<form class="filtros" method="GET" action="{{ url_for('consultas') }}">
+
+    {% if session.get('papel') != 'medico' %}
+    <div class="filtro">
+        <label for="f-medico">Médico</label>
+        <select id="f-medico" name="medico_id">
+            <option value="">Todos</option>
+            {% for m in medicos %}
+            <option value="{{ m.id_medico }}" {{ 'selected' if filtros.medico_id == m.id_medico|string }}>
+                {{ m.nome }} — {{ m.especialidade }}{{ '' if m.ativo else ' (inativo)' }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+    {% endif %}
+
+    <div class="filtro">
+        <label for="f-de">De</label>
+        <input id="f-de" type="date" name="data_de" value="{{ filtros.data_de }}">
+    </div>
+
+    <div class="filtro">
+        <label for="f-ate">Até</label>
+        <input id="f-ate" type="date" name="data_ate" value="{{ filtros.data_ate }}">
+    </div>
+
+    <div class="filtro">
+        <label for="f-hde">Das</label>
+        <select id="f-hde" name="hora_de">
+            <option value="">—</option>
+            {% for h in horarios %}
+            <option value="{{ h }}" {{ 'selected' if filtros.hora_de == h }}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filtro">
+        <label for="f-hate">Às</label>
+        <select id="f-hate" name="hora_ate">
+            <option value="">—</option>
+            {% for h in horarios_fim %}
+            <option value="{{ h }}" {{ 'selected' if filtros.hora_ate == h }}>{{ h }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filtro">
+        <label for="f-status">Status</label>
+        <select id="f-status" name="status">
+            {% for valor, texto in filtros_status %}
+            <option value="{{ valor }}" {{ 'selected' if filtros.status == valor }}>{{ texto }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filtro filtro-busca">
+        <label for="busca-cliente">Buscar cliente nesta página</label>
+        <input id="busca-cliente" type="search" placeholder="Digite um nome..." autocomplete="off">
+    </div>
+
+    <div class="filtro filtro-botoes">
+        <button type="submit" class="btn-filtrar">Filtrar</button>
+        <a class="limpar" href="{{ url_for('consultas', data_de='', data_ate='') }}">Limpar</a>
+    </div>
+</form>
+
+<p class="contagem" id="contagem" data-total="{{ total }}">
+    {{ total }} consulta{{ '' if total == 1 else 's' }}
+</p>
+
+{% if not dias %}
+<div class="vazio">Nenhuma consulta encontrada com esses filtros.</div>
+{% endif %}
+
+{% for dia in dias %}
+<section class="dia">
+    <h3 class="dia-titulo">
+        {{ dia.titulo }}
+        {% if dia.eh_hoje %}<span class="selo-hoje">hoje</span>{% endif %}
+    </h3>
+
+    <div class="grade-consultas">
+        {% for c in dia.consultas %}
+        <article class="card-consulta status-{{ c.status }}" data-cliente="{{ c.cliente_nome|lower }}">
+            <div class="card-topo">
+                <span class="hora">{{ c.hora_inicio }} – {{ c.hora_fim }}</span>
+                <span class="selo-status {{ c.status }}">{{ c.status_texto }}</span>
+            </div>
+            <div class="cliente">{{ c.cliente_nome }}</div>
+            {% if c.cliente_telefone %}<div class="detalhe">📞 {{ c.cliente_telefone }}</div>{% endif %}
+            {% if session.get('papel') != 'medico' %}
+            <div class="detalhe">🩺 {{ c.medico_nome }}{% if c.especialidade %} · {{ c.especialidade }}{% endif %}</div>
+            {% endif %}
+            <div class="detalhe">⏱ {{ c.duracao|texto_duracao }}</div>
+            {% if c.observacao %}<div class="obs">{{ c.observacao }}</div>{% endif %}
+
+            <div class="acoes-card">
+                <a class="btn-mini" href="{{ url_for('editar_consulta', id_consulta=c.id_consulta) }}">Editar</a>
+                {% if c.status != 'cancelada' %}
+                <form method="POST" action="{{ url_for('cancelar_consulta', id_consulta=c.id_consulta) }}"
+                      data-confirma="Cancelar a consulta de {{ c.cliente_nome }} às {{ c.hora_inicio }}?">
+                    <input type="hidden" name="voltar" value="{{ voltar }}">
+                    <button type="submit" class="btn-mini perigo">Cancelar</button>
+                </form>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='consultas.js') }}"></script>
+{% endblock %}

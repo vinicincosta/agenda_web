@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Editar cliente{% endblock %}
+
+{% block main %}
+<div class="container-form">
+    <form class="card-form" action="{{ url_for('editar_cliente', id_cliente=cliente.id_cliente) }}" method="POST">
+
+        <h2>Editar cliente</h2>
+{% if form.get('proximo') %}
+        <input type="hidden" name="proximo" value="{{ form.get('proximo') }}">
+{% endif %}
+        <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" type="text" name="nome" value="{{ form.get('nome', '') }}" maxlength="120" required>
+        </div>
+
+        <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" type="text" name="telefone" value="{{ form.get('telefone', '') }}" maxlength="20" required>
+        </div>
+
+        <div class="campo">
+            <label for="cpf">CPF (opcional)</label>
+            <input id="cpf" type="text" name="cpf" value="{{ form.get('cpf', '') }}" maxlength="14">
+        </div>
+
+        <div class="acoes">
+            <button type="submit">Salvar</button>
+            <a href="{{ url_for('clientes') }}" class="cancelar">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

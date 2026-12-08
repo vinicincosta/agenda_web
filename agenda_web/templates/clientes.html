@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Clientes{% endblock %}
+
+{% block main %}
+<div class="page-header">
+    <h2 class="page-title">Clientes</h2>
+    <a class="btn-acao editar" href="{{ url_for('cadastrar_cliente') }}">+ Novo cliente</a>
+</div>
+
+<form class="filtros" method="GET" action="{{ url_for('clientes') }}">
+    <div class="filtro filtro-busca">
+        <label for="nome">Buscar por nome</label>
+        <input id="nome" type="search" name="nome" value="{{ nome }}" placeholder="Digite um nome...">
+    </div>
+    <div class="filtro filtro-botoes">
+        <button type="submit" class="btn-filtrar">Buscar</button>
+        <a class="limpar" href="{{ url_for('clientes') }}">Limpar</a>
+    </div>
+</form>
+
+{% if not clientes %}
+<div class="vazio">Nenhum cliente encontrado.</div>
+{% endif %}
+
+<div class="grade-consultas">
+    {% for c in clientes %}
+    <article class="card-consulta status-agendada">
+        <div class="cliente">{{ c.nome }}</div>
+        <div class="detalhe">📞 {{ c.telefone }}</div>
+        <div class="detalhe">CPF: {{ c.cpf|cpf_mascarado }}</div>
+        <div class="acoes-card">
+            <a class="btn-mini" href="{{ url_for('editar_cliente', id_cliente=c.id_cliente) }}">Editar</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

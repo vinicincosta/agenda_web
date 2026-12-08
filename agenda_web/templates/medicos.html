@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Médicos{% endblock %}
+
+{% block main %}
+<div class="page-header">
+    <h2 class="page-title">Médicos</h2>
+    {% if session.get('papel') in ('admin', 'secretaria') %}
+    <a class="btn-acao editar" href="{{ url_for('cadastrar_medico') }}">+ Novo médico</a>
+    {% endif %}
+</div>
+
+{% if not medicos %}
+<div class="vazio">Nenhum médico cadastrado.</div>
+{% endif %}
+
+<div class="grade-consultas">
+    {% for m in medicos %}
+    <article class="card-consulta {{ 'status-agendada' if m.ativo else 'status-cancelada' }}">
+        <div class="card-topo">
+            <span class="cliente">{{ m.nome }}</span>
+            {% if not m.ativo %}<span class="selo-status cancelada">Inativo</span>{% endif %}
+        </div>
+        <div class="detalhe">🩺 {{ m.especialidade }}</div>
+        <div class="detalhe">CRM: {{ m.crm or '—' }}</div>
+        <div class="acoes-card">
+            <a class="btn-mini" href="{{ url_for('consultas', medico_id=m.id_medico) }}">Ver agenda</a>
+            {% if session.get('papel') in ('admin', 'secretaria') %}
+            <a class="btn-mini" href="{{ url_for('editar_medico', id_medico=m.id_medico) }}">Editar</a>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

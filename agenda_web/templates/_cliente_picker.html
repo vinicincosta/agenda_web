@@ -1,0 +1,13 @@
+{# Campo de escolha de cliente: o JavaScript (cliente_picker.js) busca na API conforme a pessoa digita #}
+<div class="campo">
+    <label for="cliente-busca">Cliente</label>
+    <input type="hidden" name="cliente_id" id="cliente-id" value="{{ form.get('cliente_id', '') }}">
+    <input type="search" id="cliente-busca" name="cliente_nome" maxlength="120" placeholder="Digite o nome do cliente..." autocomplete="off"
+           data-url="{{ url_for('buscar_clientes') }}"
+           value="{{ form.get('cliente_nome', '') }}">
+    <select id="cliente-resultados" size="5" class="picker-lista" hidden></select>
+    <small class="picker-info" id="cliente-info">
+        {% if form.get('cliente_id') %}Cliente selecionado.{% else %}Digite para buscar e clique no cliente.{% endif %}
+    </small>
+    <small><a href="{{ url_for('cadastrar_cliente', proximo='consulta') }}">Cliente novo? Cadastrar</a></small>
+</div>

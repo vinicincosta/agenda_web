@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Usuários{% endblock %}
+
+{% block main %}
+<div class="page-header">
+    <h2 class="page-title">Usuários</h2>
+    <a class="btn-acao editar" href="{{ url_for('cadastrar_usuario') }}">+ Novo usuário</a>
+</div>
+
+<div class="grade-consultas" style="margin-top:18px">
+    {% for u in usuarios %}
+    <article class="card-consulta {{ 'status-agendada' if u.ativo else 'status-cancelada' }}">
+        <div class="card-topo">
+            <span class="cliente">{{ u.nome }}</span>
+            {% if not u.ativo %}<span class="selo-status cancelada">Inativo</span>{% endif %}
+        </div>
+        <div class="detalhe">✉ {{ u.email }}</div>
+        <div class="detalhe">🔑 {{ u.papel_texto }}{% if u.medico_nome %} · {{ u.medico_nome }}{% endif %}</div>
+        <div class="acoes-card">
+            <a class="btn-mini" href="{{ url_for('editar_usuario', id_usuario=u.id_usuario) }}">Editar</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

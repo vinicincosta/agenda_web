@@ -4,7 +4,7 @@ Interface web do sistema de agendamento de consultas. É um front em **Flask + J
 
 A secretária cadastra as consultas dos clientes; cada médico tem login próprio e vê só a sua agenda.
 
-<!-- Adicione aqui prints das telas: login, consultas em cards, formulário com horários livres... -->
+![Consultas em cards](docs/img/02-consultas.png)
 
 ## Telas
 
@@ -20,6 +20,38 @@ A secretária cadastra as consultas dos clientes; cada médico tem login própri
 | **Usuários** | logins do sistema (somente administrador) |
 
 Os menus mudam conforme o papel (`admin`, `secretaria` ou `medico`). O médico só enxerga a própria agenda.
+
+## Capturas de tela
+
+**Login**
+
+![Login](docs/img/01-login.png)
+
+**Nova consulta, com a grade de horários livres do médico** (os horários cinza já estão ocupados ou bloqueados)
+
+![Nova consulta](docs/img/03-nova-consulta.png)
+
+**Clientes**
+
+![Clientes](docs/img/04-clientes.png)
+
+**Médicos**
+
+![Médicos](docs/img/05-medicos.png)
+
+**Bloqueios de agenda**
+
+![Bloqueios](docs/img/06-bloqueios.png)
+
+**Usuários (administrador)**
+
+![Usuários](docs/img/07-usuarios.png)
+
+**No celular**
+
+<img src="docs/img/08-consultas-celular.png" alt="Consultas no celular" width="320">
+
+> As telas usam dados fictícios.
 
 ## Tecnologias
 
@@ -39,18 +71,21 @@ O token de login fica na sessão do servidor, nunca no navegador. As rotas do `a
 ## Estrutura
 
 ```
-agenda_web/
-├── app.py                 # rotas, login, filtros, validação dos formulários
-├── routes.py              # funções get_*/post_*/put_*/delete_* que chamam a API
-├── templates/             # páginas Jinja (consultas em cards, formulários...)
-├── static/
-│   ├── style.css
-│   ├── consultas.js       # busca rápida e confirmação ao cancelar
-│   ├── cliente_picker.js  # escolha de cliente com busca na API
-│   ├── horarios.js        # grade de horários livres
-│   └── usuario_form.js
-├── requirements.txt
-└── .env.example
+agenda_web/                       # raiz do repositório
+├── README.md
+├── docs/img/                     # capturas de tela do README
+└── agenda_web/                   # o projeto
+    ├── app.py                    # rotas, login, filtros, validação dos formulários
+    ├── routes.py                 # funções get_*/post_*/put_*/delete_* que chamam a API
+    ├── templates/                # páginas Jinja (consultas em cards, formulários...)
+    ├── static/
+    │   ├── style.css
+    │   ├── consultas.js          # busca rápida e confirmação ao cancelar
+    │   ├── cliente_picker.js     # escolha de cliente com busca na API
+    │   ├── horarios.js           # grade de horários livres
+    │   └── usuario_form.js
+    ├── requirements.txt
+    └── .env.example
 ```
 
 ## Pré-requisitos
@@ -69,6 +104,7 @@ python app.py
 ## Como rodar o site
 
 ```
+cd agenda_web                    # entre na pasta do projeto (a que tem o app.py)
 python -m venv .venv
 .venv\Scripts\activate           # Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
@@ -108,7 +144,3 @@ O `.env` não deve ser enviado ao GitHub (já está no `.gitignore`).
 ## Autor
 
 Vinícius — [github.com/vinicincosta](https://github.com/vinicincosta)
-
-##Imagens
-<img width="1876" height="911" alt="image" src="https://github.com/user-attachments/assets/16757618-6976-431c-a13d-03e8954abcf4" />
-

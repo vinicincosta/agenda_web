@@ -4,7 +4,6 @@ Interface web do sistema de agendamento de consultas. É um front em **Flask + J
 
 A secretária cadastra as consultas dos clientes; cada médico tem login próprio e vê só a sua agenda.
 
-![Consultas em cards](docs/img/02-consultas.png)
 
 ## Telas
 
@@ -20,38 +19,6 @@ A secretária cadastra as consultas dos clientes; cada médico tem login própri
 | **Usuários** | logins do sistema (somente administrador) |
 
 Os menus mudam conforme o papel (`admin`, `secretaria` ou `medico`). O médico só enxerga a própria agenda.
-
-## Capturas de tela
-
-**Login**
-
-![Login](docs/img/01-login.png)
-
-**Nova consulta, com a grade de horários livres do médico** (os horários cinza já estão ocupados ou bloqueados)
-
-![Nova consulta](docs/img/03-nova-consulta.png)
-
-**Clientes**
-
-![Clientes](docs/img/04-clientes.png)
-
-**Médicos**
-
-![Médicos](docs/img/05-medicos.png)
-
-**Bloqueios de agenda**
-
-![Bloqueios](docs/img/06-bloqueios.png)
-
-**Usuários (administrador)**
-
-![Usuários](docs/img/07-usuarios.png)
-
-**No celular**
-
-<img src="docs/img/08-consultas-celular.png" alt="Consultas no celular" width="320">
-
-> As telas usam dados fictícios.
 
 ## Tecnologias
 

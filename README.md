@@ -107,6 +107,11 @@ O `.env` não deve ser enviado ao GitHub (já está no `.gitignore`).
 - Bloqueios são de dia inteiro (a API aceita horário parcial; a tela ainda não)
 - Usuários e médicos não são excluídos, apenas desativados, para preservar o histórico
 - Não há tela de agenda semanal por médico, apenas a lista em cards
+- 
+## Telas
+-> Login
+<img width="1019" height="659" alt="img Login" src="https://github.com/user-attachments/assets/72897096-736d-47a2-aa82-7afe2ecd64ce" />
+
 
 ## Autor
 

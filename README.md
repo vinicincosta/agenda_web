@@ -110,7 +110,34 @@ O `.env` não deve ser enviado ao GitHub (já está no `.gitignore`).
 - 
 ## Telas
 -> Login
+
 <img width="1019" height="659" alt="img Login" src="https://github.com/user-attachments/assets/72897096-736d-47a2-aa82-7afe2ecd64ce" />
+
+-> Cadastro Consultas
+<img width="1600" height="770" alt="img Nova Consulta" src="https://github.com/user-attachments/assets/05570f73-9a2f-4bc0-8b77-8042decd67ac" />
+
+-> Cards listagem de consultas
+<img width="1600" height="692" alt="img lista Consultas" src="https://github.com/user-attachments/assets/9f1a913f-196b-4229-a1a9-e60e447c640b" />
+
+-> Lista Clientes
+<img width="1600" height="687" alt="Img Lista Clientes" src="https://github.com/user-attachments/assets/6a890c6f-b23d-4201-aff1-f41044972c7c" />
+
+-> Cadastrando Bloqueio
+<img width="1600" height="772" alt="Img novo Bloqueio" src="https://github.com/user-attachments/assets/84551f0f-7b88-4225-938a-80383246660d" />
+
+-> Cards listagem de bloqueios
+<img width="1600" height="547" alt="img lista bloqueios" src="https://github.com/user-attachments/assets/76f62b1d-1abe-492f-a4fe-4ce8710aab7b" />
+
+-> Lista Usuários
+<img width="1600" height="573" alt="img lista Usuários" src="https://github.com/user-attachments/assets/e92f680c-6740-4721-901a-f572a0c2547f" />
+
+-> Lista médicos
+<img width="1600" height="563" alt="img lista médicos" src="https://github.com/user-attachments/assets/eea75747-4263-410f-a810-d539e68a5e01" />
+
+
+
+
+
 
 
 ## Autor
